@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Record Payment
+</h1>
+
+<div class="form-card">
+
+<form method="POST">
+
+    <label>Loan ID</label>
+    <input type="number" name="loan_id" required>
+
+    <label>Payment Date</label>
+    <input type="date" name="payment_date" required>
+
+    <label>Amount Paid</label>
+    <input type="number" name="amount_paid" required>
+
+    <label>Remarks</label>
+    <input type="text" name="remarks">
+
+    <button type="submit" class="save-btn">
+        Save Payment
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

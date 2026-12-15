@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Loans
+</h1>
+
+<div class="summary-cards">
+
+    <div class="mini-card">
+        <p>Total Loans</p>
+        <h3>{{ loans|length }}</h3>
+    </div>
+
+</div>
+
+<table>
+
+<tr>
+    <th>Loan ID</th>
+    <th>Borrower Name</th>
+    <th>Amount</th>
+    <th>Interest Type</th>
+    <th>Balance</th>
+    <th>Status</th>
+</tr>
+
+{% for loan in loans %}
+
+<tr>
+
+    <td>{{ loan[0] }}</td>
+
+    <td>{{ loan[1] }}</td>
+
+    <td>₹{{ loan[2] }}</td>
+
+    <td>{{ loan[3] }}</td>
+
+    <td>₹{{ loan[4] }}</td>
+
+    <td>
+
+        {% if loan[5] == "Active" %}
+
+            <span class="active-status">
+                Active
+            </span>
+
+        {% else %}
+
+            <span class="closed-status">
+                Closed
+            </span>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

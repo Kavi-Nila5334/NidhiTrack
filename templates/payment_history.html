@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Payment History
+</h1>
+
+<div class="summary-cards">
+
+    <div class="mini-card">
+
+        <p>Total Payments</p>
+
+        <h3>{{ payments|length }}</h3>
+
+    </div>
+
+</div>
+
+<div class="loans-container">
+
+<table>
+
+<tr>
+
+    <th>ID</th>
+    <th>Loan ID</th>
+    <th>Date</th>
+    <th>Amount</th>
+    <th>Remarks</th>
+
+</tr>
+
+{% for payment in payments %}
+
+<tr>
+
+    <td>{{ payment[0] }}</td>
+
+    <td>{{ payment[1] }}</td>
+
+    <td>{{ payment[2] }}</td>
+
+    <td>₹{{ payment[3] }}</td>
+
+    <td>{{ payment[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

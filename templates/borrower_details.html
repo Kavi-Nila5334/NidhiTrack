@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Borrower Profile
+</h1>
+
+<h2 class="section-title">Summary</h2>
+
+<div class="summary-cards">
+
+    <div class="mini-card">
+        <p>Total Loans</p>
+        <h3>{{ total_loans }}</h3>
+    </div>
+
+    <div class="mini-card">
+        <p>Total Borrowed</p>
+        <h3>₹{{ total_borrowed }}</h3>
+    </div>
+
+    <div class="mini-card">
+        <p>Outstanding</p>
+        <h3>₹{{ outstanding_balance }}</h3>
+    </div>
+
+    <div class="mini-card">
+        <p>Active Loans</p>
+        <h3>{{ active_loans }}</h3>
+    </div>
+
+    <div class="mini-card">
+        <p>Closed Loans</p>
+        <h3>{{ closed_loans }}</h3>
+    </div>
+
+</div>
+
+<div class="profile-card">
+
+    <div class="avatar">
+        {{ borrower[1][0] }}
+    </div>
+
+    <div class="profile-info">
+
+        <h2>{{ borrower[1] }}</h2>
+
+        <p>📞 {{ borrower[2] }}</p>
+
+        <p>💼 {{ borrower[5] }}</p>
+
+        <p>📍 {{ borrower[3] }}</p>
+
+    </div>
+
+</div>
+
+<h2 class="section-title">
+    Recent Loans
+</h2>
+
+<div class="loans-container">
+
+    <table>
+
+        <tr>
+            <th>Loan ID</th>
+            <th>Amount</th>
+            <th>Interest Type</th>
+            <th>Rate</th>
+            <th>Duration</th>
+            <th>Balance</th>
+            <th>Status</th>
+        </tr>
+
+        {% for loan in loans %}
+
+        <tr>
+
+            <td>{{ loan[0] }}</td>
+
+            <td>₹{{ loan[2] }}</td>
+
+            <td>{{ loan[3] }}</td>
+
+            <td>{{ loan[4] }}%</td>
+
+            <td>{{ loan[5] }}</td>
+
+            <td>₹{{ loan[7] }}</td>
+
+            <td>{{ loan[8] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<a class="back-btn" href="/borrowers">
+    ← Back to Borrowers
+</a>
+
+{% endblock %}

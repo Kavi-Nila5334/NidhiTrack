@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+
+    Welcome {{ borrower[1] }}
+
+</h1>
+
+<div class="summary-cards">
+
+    <div class="mini-card">
+
+        <p>Phone</p>
+
+        <h3>{{ borrower[2] }}</h3>
+
+    </div>
+
+</div>
+
+<div class="loans-container">
+
+<table>
+
+<tr>
+
+    <th>Loan ID</th>
+    <th>Amount</th>
+    <th>Balance</th>
+    <th>Status</th>
+
+</tr>
+
+{% for loan in loans %}
+
+<tr>
+
+    <td>{{ loan[0] }}</td>
+
+    <td>₹{{ loan[2] }}</td>
+
+    <td>₹{{ loan[7] }}</td>
+
+    <td>{{ loan[8] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

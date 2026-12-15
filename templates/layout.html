@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>NidhiTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        NIDHITRACK
+    </div>
+
+    {% if session.get("role") == "lender" %}
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/borrowers">Borrowers</a>
+
+        <a href="/add_borrower">Add Borrower</a>
+
+        <a href="/create_login">Create Login</a>
+
+        <a href="/loans">Loans</a>
+
+        <a href="/add_loan">Add Loan</a>
+
+        <a href="/add_payment">Record Payment</a>
+
+        <a href="/payment_history">Payment History</a>
+
+        <a href="/logout">Logout</a>
+
+    {% elif session.get("role") == "borrower" %}
+
+        <a href="/borrower_dashboard">My Dashboard</a>
+
+        <a href="/logout">Logout</a>
+
+    {% else %}
+
+        <a href="/">Login</a>
+
+    {% endif %}
+
+</div>
+
+<div class="main-content">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+
+</html>

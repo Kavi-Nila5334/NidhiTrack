@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Add Borrower
+</h1>
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input
+            type="text"
+            name="name"
+            required>
+
+        <label>Phone Number</label>
+        <input
+            type="text"
+            name="phone"
+            required>
+
+        <label>Address</label>
+        <textarea
+            name="address"
+            rows="4"
+            required></textarea>
+
+        <label>Aadhaar Number</label>
+        <input
+            type="text"
+            name="aadhaar"
+            required>
+
+        <label>Occupation</label>
+        <input
+            type="text"
+            name="occupation"
+            required>
+
+        <button
+            type="submit"
+            class="save-btn">
+
+            Save Borrower
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

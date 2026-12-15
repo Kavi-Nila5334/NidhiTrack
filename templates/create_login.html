@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Create Login
+</h1>
+
+<div class="form-card">
+
+<form method="POST">
+
+    <label>Role</label>
+
+    <select id="role" name="role" onchange="toggleBorrower()">
+
+        <option value="lender">Lender</option>
+        <option value="borrower">Borrower</option>
+
+    </select>
+
+    <div id="borrowerDiv" style="display:none;">
+
+        <label>Select Borrower</label>
+
+        <select name="borrower_id">
+
+            {% for borrower in borrowers %}
+
+            <option value="{{ borrower[0] }}">
+                {{ borrower[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <label>Username</label>
+
+    <input
+        type="text"
+        name="username"
+        required>
+
+    <label>Password</label>
+
+    <input
+        type="password"
+        name="password"
+        required>
+
+    <button
+        type="submit"
+        class="save-btn">
+
+        Create Login
+
+    </button>
+
+</form>
+
+</div>
+
+<script>
+
+function toggleBorrower(){
+
+    let role=document.getElementById("role").value;
+
+    let div=document.getElementById("borrowerDiv");
+
+    if(role==="borrower")
+        div.style.display="block";
+    else
+        div.style.display="none";
+
+}
+
+toggleBorrower();
+
+</script>
+
+{% endblock %}

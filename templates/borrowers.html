@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Borrowers
+</h1>
+
+<input
+    type="text"
+    placeholder="Search borrower..."
+    class="search-box">
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Occupation</th>
+    <th>Actions</th>
+</tr>
+
+{% for borrower in borrowers %}
+
+<tr>
+
+    <td>{{ borrower[0] }}</td>
+
+    <td>{{ borrower[1] }}</td>
+
+    <td>{{ borrower[2] }}</td>
+
+    <td>{{ borrower[5] }}</td>
+
+    <td>
+        <a class="view-btn"
+           href="/borrower/{{ borrower[0] }}">
+           View
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

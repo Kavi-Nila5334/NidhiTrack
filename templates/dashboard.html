@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Dashboard Overview
+</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Borrowers</h3>
+        <h2>{{ total_borrowers }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Active Loans</h3>
+        <h2>{{ active_loans }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Closed Loans</h3>
+        <h2>{{ closed_loans }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Outstanding</h3>
+        <h2>₹{{ outstanding }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Collections</h3>
+        <h2>₹{{ collections }}</h2>
+    </div>
+    
+</div>
+
+{% endblock %}
